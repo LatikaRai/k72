@@ -9,7 +9,7 @@ const Home = () => {
       <div className="w-full h-full fixed">
         <HomeVideo/>
       </div>
-      <div className="w-full h-full relative flex flex-col items-center justify-between text-white overflow-hidden py-[0.7rem]">
+      <div className="w-full h-full relative flex flex-col items-center justify-end gap-[2.7rem] lg:gap-0 lg:justify-between text-white overflow-hidden py-[0.7rem]">
         <HomeHeroText/>
         <HomeMidText/>
         <HomeBottomText/> 
