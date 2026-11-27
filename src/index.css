@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@font-face{
+  font-family: 'Lausanne';
+  src: url('./assets/fonts/Lausanne-Regular.otf');
+}
+
+*::selection{
+  background-color: #D3FD50;
+  color: #000;
+}
+*{
+  font-family: 'Lausanne';
+}
