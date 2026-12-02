@@ -1,15 +1,18 @@
-import { createContext, useState } from "react"
+import { createContext, useState } from "react";
 
-export const NavbarContext = createContext()
-const NavContext = ({children}) => {
-    const [openNav, setOpenNav] = useState(false)
+export const NavbarContext = createContext(null);  
+
+const NavContext = ({ children }) => {
+  const [openNav, setOpenNav] = useState(false);
+  const [skipStairs, setSkipStairs] = useState(false);
+
   return (
-    <div>
-      <NavbarContext.Provider value={[openNav,setOpenNav]}>
-        {children}
-      </NavbarContext.Provider>
-    </div>
-  )
-}
+    <NavbarContext.Provider
+      value={[openNav, setOpenNav, skipStairs, setSkipStairs]}
+    >
+      {children}
+    </NavbarContext.Provider>
+  );
+};
 
-export default NavContext
+export default NavContext;

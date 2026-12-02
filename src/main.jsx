@@ -9,10 +9,10 @@ import NavContext from './context/NavContext.jsx'
 
 createRoot(document.getElementById('root')).render(
     <BrowserRouter>
-      <StairsAnimation>
         <NavContext>
+      <StairsAnimation>
           <App />
-        </NavContext>
       </StairsAnimation>
+        </NavContext>
     </BrowserRouter>
 )

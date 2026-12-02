@@ -9,12 +9,14 @@ import navGif from "../../assets/images/nav-vid.gif";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useContext, useRef } from "react";
-import { NavbarContext } from "../../context/NavContext";
+import {NavbarContext} from "../../context/NavContext";
+import { useNavigate } from "react-router";
 
 const FullScreenNav = () => {
   const fullNavRef = useRef(null);
+  const navigate = useNavigate()
 
-  const [openNav, setOpenNav] = useContext(NavbarContext);
+  const [openNav, setOpenNav, skipStairs, setSkipStairs] = useContext(NavbarContext);
 
   function gsapAnimation() {
     const tl = gsap.timeline();
@@ -115,7 +117,12 @@ const FullScreenNav = () => {
           </div>
         </div>
         <div className="w-full">
-          <div className="link origin-top w-full relative leading-[7.5vw] border-t border-[#ffffff7a]">
+          <div onClick={()=>{
+            setSkipStairs(true)
+            setOpenNav(false)
+            navigate('/work')
+            // window.scrollTo(0,0)
+          }} className="link origin-top w-full relative leading-[7.5vw] border-t border-[#ffffff7a]">
             <h1 className="text-[7.5vw] uppercase text-center font-semibold">
               Work
             </h1>
@@ -158,7 +165,11 @@ const FullScreenNav = () => {
               </div>
             </div>
           </div>
-          <div className="link origin-top w-full relative leading-[7.5vw] border-t border-[#ffffff7a]">
+          <div onClick={()=>{
+            setOpenNav(false)
+            navigate('/about')
+            // window.scrollTo(0,0)
+          }} className="link origin-top w-full relative leading-[7.5vw] border-t border-[#ffffff7a]">
             <h1 className="text-[7.5vw] uppercase text-center font-semibold">
               Agency
             </h1>
